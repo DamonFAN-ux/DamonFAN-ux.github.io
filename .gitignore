@@ -1,3 +1,11 @@
 /public/
 /resources/
 hugo_stats.json
+
+# Obsidian / editor workspace files
+.obsidian/
+.DS_Store
+Thumbs.db
+
+# Hugo build lock
+.hugo_build.lock

@@ -1,0 +1,41 @@
+<script>
+(function () {
+    const root = document.querySelector('.post-content');
+    if (!root || !root.textContent.includes('[[')) return;
+
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+            if (node.parentElement.closest('pre, code, a')) return NodeFilter.FILTER_REJECT;
+            return node.nodeValue.includes('[[') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+        }
+    });
+
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    for (const node of nodes) {
+        const pattern = /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g;
+        const text = node.nodeValue;
+        const fragment = document.createDocumentFragment();
+        let last = 0;
+        let match;
+
+        while ((match = pattern.exec(text))) {
+            if (match.index > last) {
+                fragment.appendChild(document.createTextNode(text.slice(last, match.index)));
+            }
+            const span = document.createElement('span');
+            span.className = 'wikilink';
+            span.textContent = (match[2] || match[1]).trim();
+            fragment.appendChild(span);
+            last = match.index + match[0].length;
+        }
+
+        if (last === 0) continue;
+        if (last < text.length) {
+            fragment.appendChild(document.createTextNode(text.slice(last)));
+        }
+        node.parentNode.replaceChild(fragment, node);
+    }
+})();
+</script>

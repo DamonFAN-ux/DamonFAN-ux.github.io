@@ -1,0 +1,124 @@
+/* Search page enhancements */
+#searchbox {
+    margin-top: 1rem;
+}
+
+#searchbox input {
+    padding: 10px 12px;
+    background: var(--entry);
+    color: var(--primary);
+    font-weight: 500;
+    border: 2px solid var(--tertiary);
+    border-radius: var(--radius);
+}
+
+#searchbox input:focus {
+    border-color: var(--secondary);
+    outline: none;
+}
+
+.search-status {
+    margin: 0.75rem 0 0;
+    color: var(--secondary);
+    font-size: 0.85rem;
+}
+
+#searchResults {
+    margin: 0.75rem 0 0;
+}
+
+#searchResults .search-entry {
+    padding: 14px 16px;
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+#searchResults .search-entry.focus,
+#searchResults .search-entry:hover {
+    border-color: var(--secondary);
+}
+
+#searchResults .search-entry:active {
+    transform: none;
+}
+
+#searchResults .search-entry .entry-header {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+#searchResults .search-entry .entry-header h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.4;
+}
+
+.search-section {
+    flex: 0 0 auto;
+    padding: 1px 8px;
+    color: var(--secondary);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+}
+
+.search-snippet {
+    margin: 0.45rem 0 0;
+    color: var(--content);
+    font-size: 0.88rem;
+    line-height: 1.65;
+    word-break: break-word;
+}
+
+.search-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 0.55rem;
+    color: var(--secondary);
+    font-size: 0.76rem;
+}
+
+.search-tags {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.search-tag {
+    color: var(--secondary);
+}
+
+#searchResults mark {
+    padding: 0 0.1em;
+    color: inherit;
+    background: rgba(255, 208, 0, 0.35);
+    border-radius: 2px;
+}
+
+[data-theme="dark"] #searchResults mark {
+    background: rgba(255, 208, 0, 0.24);
+}
+
+.wikilink {
+    color: var(--secondary);
+    border-bottom: 1px dashed var(--tertiary);
+}
+
+@media (max-width: 600px) {
+    #searchResults .search-entry {
+        padding: 12px;
+    }
+
+    #searchResults .search-entry .entry-header h2 {
+        font-size: 1rem;
+    }
+}

@@ -1,0 +1,21 @@
+{{- $.Scratch.Add "index" slice -}}
+{{- range site.RegularPages -}}
+    {{- if and (not .Params.searchHidden) (ne .Layout `archives`) (ne .Layout `search`) -}}
+        {{- $tags := .Params.tags | default (slice) -}}
+        {{- $sectionTitle := .Section -}}
+        {{- with .CurrentSection -}}
+            {{- $sectionTitle = .Title -}}
+        {{- end -}}
+        {{- $.Scratch.Add "index" (dict
+            "title" .Title
+            "content" (.Plain | htmlUnescape)
+            "summary" (.Summary | plainify | htmlUnescape)
+            "permalink" .Permalink
+            "date" (.Date.Format "2006-01-02")
+            "section" .Section
+            "sectionTitle" $sectionTitle
+            "tags" $tags
+        ) -}}
+    {{- end -}}
+{{- end -}}
+{{- $.Scratch.Get "index" | jsonify -}}

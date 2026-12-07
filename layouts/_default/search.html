@@ -1,0 +1,20 @@
+{{- define "main" }}
+
+<header class="page-header">
+    <h1>{{ .Title }}</h1>
+    {{- if .Description }}
+    <div class="post-description">
+        {{ .Description }}
+    </div>
+    {{- end }}
+</header>
+
+<div id="searchbox">
+    <input id="searchInput" autofocus
+        placeholder="{{ .Params.placeholder | default "搜索标题、标签或正文…" }}"
+        aria-label="搜索" type="search" autocomplete="off" maxlength="64" spellcheck="false">
+    <p id="searchStatus" class="search-status" aria-live="polite">输入关键词，可搜索标题、标签、摘要和正文。</p>
+    <ul id="searchResults" aria-label="搜索结果"></ul>
+</div>
+
+{{- end }}{{/* end main */}}

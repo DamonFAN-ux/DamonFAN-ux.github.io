@@ -1,15 +1,17 @@
-baseURL: "https://DamonFAN3964.github.io/blog/"
+baseURL: "https://damonfan-ux.github.io/"
 title: "Damon不呆萌"
 languageCode: "zh-CN"
+defaultContentLanguage: "zh"
 hasCJKLanguage: true
+timeZone: "Asia/Shanghai"
 theme: "papermod"
+enableRobotsTXT: true
 
-enableSearch: true  
 outputs:
   home:
     - HTML
     - RSS
-    - JSON  
+    - JSON
   page:
     - HTML
   section:
@@ -17,61 +19,105 @@ outputs:
     - RSS
 
 pagination:
-  pagerSize: 10  
-  path: "page"    
+  pagerSize: 10
+  path: "page"
+
+taxonomies:
+  tag: tags
 
 menu:
   main:
-    - name: "所有文章"
-      url: "/posts/"
+    - identifier: "courses"
+      name: "Courses"
+      url: "/courses/"
       weight: 1
-    - name: "分类"
-      url: "/categories/"
+    - identifier: "research"
+      name: "Research"
+      url: "/research/"
       weight: 2
-    - name: "标签"
-      url: "/tags/"
+    - identifier: "life"
+      name: "Life"
+      url: "/life/"
       weight: 3
-    - name: "搜索"
-      url: "/search/"
+    - identifier: "tags"
+      name: "标签"
+      url: "/tags/"
       weight: 4
+    - identifier: "search"
+      name: "搜索"
+      url: "/search/"
+      weight: 5
 
 params:
-  homeInfoParams:
-    Title: "Damon"
-    Content: "Keep Learning Keep Exploring Keep Thinking"
-  
+  description: "Damon 的个人博客：课程笔记、科研记录与生活随笔。"
+  keywords: ["Damon", "博客", "课程笔记", "科研", "生活随笔"]
+  author: "Damon"
+  mainSections: ["courses", "research", "life"]
+  DateFormat: "2006年1月2日"
+  ShowFullTextinRSS: true
+  ShowRssButtonInSectionTermList: true
+
+  # 首页保持 PaperMod 的居中个人资料模式
+  profileMode:
+    enabled: true
+    title: "Damon"
+    subtitle: "习惯性自律即自由！"
+    imageUrl: "images/avatar.png"
+    imageTitle: "Damon"
+    imageWidth: 150
+    imageHeight: 150
+    buttons:
+      - name: GitHub
+        url: "https://github.com/DamonFAN-ux"
+
+  label:
+    text: "Damon"
+
   ShowBreadCrumbs: true
   ShowPostNavLinks: true
   ShowCodeCopyButtons: true
   ShowShareButtons: true
-  ShareButtons: ["x", "facebook", "reddit", "telegram"] 
-  
-  profileMode:
-    enabled: true
-    title: "Damon不呆萌's home" 
-    subtitle: "习惯性自律即自由！"
-    buttons:
-      - name: Github
-        url: "https://github.com/DamonFAN3964"
+  ShareButtons: ["x", "facebook", "reddit", "telegram"]
 
-  list:
-    view: "list"  
-    showViewSwitch: true 
-    showPagination: true  
-    paginationSize: 5    
-    
-  ShowToc: true         
-  TocOpen: true         
+  ShowToc: true
+  TocOpen: true
   ShowReadingTime: true
-  math: true       
+
+  # 中文搜索：精确匹配优先，同时保留少量模糊匹配容错
+  fuseOpts:
+    isCaseSensitive: false
+    includeScore: true
+    minMatchCharLength: 1
+    shouldSort: true
+    findAllMatches: true
+    threshold: 0.35
+    distance: 200
+    ignoreLocation: true
+    limit: 10
+    keys:
+      - name: title
+        weight: 3
+      - name: tags
+        weight: 2.5
+      - name: summary
+        weight: 2
+      - name: sectionTitle
+        weight: 2
+      - name: content
+        weight: 1
+
   assets:
-    favicon: "/favicon.ico" 
-    disableHLJS: false       
+    favicon: "/favicon.ico"
+    favicon16x16: "/favicon-16x16.png"
+    favicon32x32: "/favicon-32x32.png"
+    apple_touch_icon: "/apple-touch-icon.png"
+    safari_pinned_tab: "/safari-pinned-tab.svg"
+    disableHLJS: false
 
 markup:
   goldmark:
     renderer:
-      unsafe: true 
+      unsafe: true
   tableOfContents:
     startLevel: 2
     endLevel: 4
