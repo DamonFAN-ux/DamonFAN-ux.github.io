@@ -40,11 +40,11 @@ menu:
       url: "/life/"
       weight: 3
     - identifier: "tags"
-      name: "标签"
+      name: "Tags"
       url: "/tags/"
       weight: 4
     - identifier: "search"
-      name: "搜索"
+      name: "Search"
       url: "/search/"
       weight: 5
 
