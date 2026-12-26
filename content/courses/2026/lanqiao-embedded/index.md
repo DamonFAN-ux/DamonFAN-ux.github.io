@@ -604,7 +604,7 @@ void SysTick_Handler(void)
 ```
 ## 2. 两种最大最小记录逻辑
 
-![1.png](1.png)
+![1.png](courses/2026/lanqiao-embedded/1.png)
 
 ```C
 	float rate_min_last = 300;
@@ -617,7 +617,7 @@ void SysTick_Handler(void)
 	rate_min_last = rate_min;
 ```
 
-![2.png](2.png)
+![2.png](courses/2026/lanqiao-embedded/2.png)
 ```C
 if(!PH_flag_B)//运用一个标志位
 	{
